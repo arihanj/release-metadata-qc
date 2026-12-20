@@ -1,0 +1,3 @@
+track_number,title,primary_artists,featured_artists,isrc,explicit,duration_seconds,writers,producers
+1,First Song,Ada Example,,QZ-XQ1-26-00001,no,180,Ada Example:Composer:60; Ben Sample:Lyricist:40,Ben Sample
+2,Second Song (feat. Cy Demo),Ada Example,Cy Demo,QZXQ12600002,yes,200,Ada Example:Composer/Lyricist:100,Ben Sample; Cy Demo

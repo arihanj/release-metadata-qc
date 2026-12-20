@@ -6,8 +6,8 @@ Read this first in any new session and resume from the first unfinished phase.
 | --- | --- | --- | --- |
 | 0. Machine setup | Done | 2026-12-21 | git 2.54, Python 3.14, gh 2.108 installed. gh NOT logged in yet (user step, saved for the end). Repo-local git identity "Arihan Jain <arihan.v.jain@gmail.com>" (confirm with user). |
 | 1. Scope and plan | Done | 2026-12-21 | PLAN.md written. |
-| 2. Repository setup | In progress | 2026-12-21 | Local git repo + gitleaks pre-commit. GitHub repo, topics, issues, secret scanning wait for gh login. |
-| 3. Environment and data model | Not started | | |
+| 2. Repository setup | Done (local) | 2026-12-21 | Local git repo, MIT, .gitignore, gitleaks pre-commit passing. GitHub repo, topics, issues, secret scanning wait for gh login. |
+| 3. Environment and data model | Done | 2026-12-21 | qc/models.py, loader.py, config.py; .venv with all requirements; 4 tests pass. |
 | 4. Sample releases | Not started | | |
 | 5. Rule engine | Not started | | |
 | 6. Consistency checks | Not started | | |
