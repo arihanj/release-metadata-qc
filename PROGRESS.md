@@ -8,7 +8,7 @@ Read this first in any new session and resume from the first unfinished phase.
 | 1. Scope and plan | Done | 2026-12-21 | PLAN.md written. |
 | 2. Repository setup | Done (local) | 2026-12-21 | Local git repo, MIT, .gitignore, gitleaks pre-commit passing. GitHub repo, topics, issues, secret scanning wait for gh login. |
 | 3. Environment and data model | Done | 2026-12-21 | qc/models.py, loader.py, config.py; .venv with all requirements; 4 tests pass. |
-| 4. Sample releases | Not started | | |
+| 4. Sample releases | Done | 2026-12-21 | clean_ep (4 tracks), messy_album (12 tracks, 15 planted errors), single (2 AI-only issues); covers from scripts/make_covers.py; ANSWER_KEY.md each. |
 | 5. Rule engine | Not started | | |
 | 6. Consistency checks | Not started | | |
 | 7. AI review pass | Not started | | |
