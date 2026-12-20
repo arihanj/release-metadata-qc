@@ -68,6 +68,13 @@ rules:
     message: "Writer splits add up to {total}%, not 100%."
     suggestion: "Change the split percentages so they add up to exactly 100%."
 
+  - id: splits.range
+    scope: track
+    check: splits_range
+    severity: error
+    message: "Writer {name} has a split of {percent}%; each split must be more than 0 and at most 100."
+    suggestion: "Fix that writer's percentage."
+
   # --- Title style ---------------------------------------------------------
   - id: title.no_promo_words
     scope: [release, track]
@@ -92,7 +99,7 @@ rules:
     check: forbid
     fields: [title]
     ignore: '\(feat\. [^()]+\)'
-    pattern: '(?i)\b(ft|feat|featuring)\b\.?'
+    pattern: '(?i)[(\[]\s*(ft|feat|featuring)\b\.?|\b(ft|feat)\.|\bfeaturing\b'
     severity: warning
     message: "Featured artist written with \"{match}\"; stores expect \"(feat. Name)\" at the end of the title."
     suggestion: "Rewrite as \"Title (feat. Name)\" (the app can fix this automatically)."

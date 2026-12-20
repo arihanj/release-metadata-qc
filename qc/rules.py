@@ -5,6 +5,7 @@ problem it finds on one record (the release or a track); the engine turns each o
 into an Issue using the rule's message and suggestion. New rules of an existing
 kind need only YAML; a new kind is one small function added to CHECKS.
 """
+import math
 import re
 from datetime import date
 from pathlib import Path
@@ -75,6 +76,12 @@ def check_splits_total(rule, record, ctx):
         yield "writers", {"total": f"{round(total, 2):g}"}
 
 
+def check_splits_range(rule, record, ctx):
+    for w in record.writers:
+        if not math.isfinite(w.split_percent) or not 0 < w.split_percent <= 100:
+            yield "writers", {"name": w.name, "percent": f"{w.split_percent:g}"}
+
+
 def check_explicit_rollup(rule, record, ctx):
     explicit = [str(t.track_number) for t in ctx["tracks"] if t.explicit]
     if explicit and not record.explicit:
@@ -136,6 +143,7 @@ CHECKS = {
     "forbid": check_forbid,
     "gtin": check_gtin,
     "splits_total": check_splits_total,
+    "splits_range": check_splits_range,
     "explicit_rollup": check_explicit_rollup,
     "date_not_past": check_date_not_past,
     "artwork_readable": check_artwork_readable,

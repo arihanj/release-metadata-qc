@@ -107,3 +107,12 @@ def test_live_without_key_is_skipped(monkeypatch):
 
 def test_cost_for_unknown_model_is_zero():
     assert ai_review.cost_usd("some-other-model", {"input_tokens": 10, "output_tokens": 10}) == 0.0
+
+
+def test_quote_must_be_in_the_named_field_and_long_enough(monkeypatch):
+    live(monkeypatch)
+    client = fake_client([issue("Nadia Fonatine", field="title"),  # real text, wrong field
+                          issue("a", field="producers"),  # too short to mean anything
+                          issue("track 1", field="location")])  # the label, not the data
+    result = ai_review.review(*single(), client=client)
+    assert result.issues == [] and result.dropped == 3

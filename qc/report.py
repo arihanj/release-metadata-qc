@@ -3,6 +3,7 @@ import html
 from collections import Counter
 
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from .models import Issue, Release
@@ -36,7 +37,7 @@ def where(location: str) -> str:
 
 def print_report(release: Release, issues: list[Issue], console: Console | None = None) -> None:
     console = console or Console()
-    console.print(f"\n[bold]{release.title}[/bold] by {release.primary_artist}")
+    console.print(f"\n[bold]{escape(release.title)}[/bold] by {escape(release.primary_artist)}")
     console.print(summary_line(issues), style=f"bold {STATUS[verdict(issues)][1]}")
     for severity in SEVERITIES:
         group = [i for i in issues if i.severity == severity]
@@ -49,7 +50,7 @@ def print_report(release: Release, issues: list[Issue], console: Console | None 
         table.add_column("Problem", ratio=1)
         table.add_column("Suggested fix", ratio=1)
         for i in group:
-            table.add_row(where(i.location), i.field, i.message, i.suggestion)
+            table.add_row(*(escape(v) for v in (where(i.location), i.field, i.message, i.suggestion)))
         console.print(table)
 
 

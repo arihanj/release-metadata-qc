@@ -10,13 +10,18 @@ from .models import Issue, Release, Track
 from .rules import location
 
 SIMILARITY = 85  # percent, after normalising case, accents and spacing
-FEAT_IN_TITLE = re.compile(r"(?i)\b(?:feat|ft|featuring)\b\.?\s+([^()\[\]]+)")
+FEAT_TOKEN = r"(?:[(\[]\s*(?:feat|ft|featuring)\b\.?|\b(?:feat\.|ft\.|featuring\b))"  # "Feat of Strength" is not a feature
+FEAT_IN_TITLE = re.compile(r"(?i)" + FEAT_TOKEN + r"\s*([^()\[\]]+?)\s*(?=\s-\s|[)\]]|$)")
 NAME_SEPARATORS = re.compile(r"\s*(?:,|&|\band\b)\s*", re.I)
 
 
 def normalise(name: str) -> str:
     plain = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))
     return " ".join(plain.casefold().split())
+
+
+def _words(name: str) -> str:
+    return " " + " ".join(re.findall(r"\w+", normalise(name))) + " "
 
 
 def duplicate_isrcs(tracks: list[Track]) -> list[Issue]:
@@ -71,9 +76,10 @@ def featured_missing_from_credits(tracks: list[Track]) -> list[Issue]:
         match = FEAT_IN_TITLE.search(t.title)
         if not match:
             continue
-        credited = {normalise(n) for n in t.featured_artists + t.primary_artists}
+        credited = [_words(n) for n in t.featured_artists + t.primary_artists]
         for name in NAME_SEPARATORS.split(match.group(1).strip()):
-            if name and normalise(name) not in credited:
+            # word-level match, so "Florence and the Machine" or "Earth, Wind & Fire" split apart still count
+            if name and not any(_words(name) in c for c in credited):
                 issues.append(Issue(
                     rule_id="consistency.feat_missing_credit", severity="error", location=location(t),
                     field="featured_artists",

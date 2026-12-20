@@ -73,3 +73,17 @@ def test_issues_sorted_errors_first():
     release, tracks = load_release(SAMPLES / "messy_album")
     severities = [i.severity for i in run_checks(release, tracks, today=TODAY)]
     assert severities == sorted(severities, key=["error", "warning", "note"].index)
+
+
+def test_band_names_with_and_comma_ampersand_are_not_split_into_false_errors():
+    tracks = [
+        track(1, title="Song (feat. Florence and the Machine)", featured_artists=["Florence and the Machine"]),
+        track(2, title="Song (feat. Earth, Wind & Fire)", featured_artists=["Earth, Wind & Fire"]),
+    ]
+    assert featured_missing_from_credits(tracks) == []
+
+
+def test_feat_must_look_like_a_feature():
+    assert featured_missing_from_credits([track(1, title="Feat of Strength")]) == []
+    issues = featured_missing_from_credits([track(1, title="Go feat. Ana Ruiz - Remix")])
+    assert [i.message.split('"')[1] for i in issues] == ["Ana Ruiz"]

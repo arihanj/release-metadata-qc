@@ -154,3 +154,14 @@ def test_bad_rulebook_fails_clearly(tmp_path):
     bad.write_text("rules:\n  - {id: x, scope: track, check: nonsense, severity: error, message: m}\n")
     with pytest.raises(ValueError, match="unknown check"):
         load_rules(bad)
+
+
+@pytest.mark.parametrize("splits,ok", [([100], True), ([float("nan")], False), ([-50, 150], False), ([0, 100], False)])
+def test_split_range(tmp_path, splits, ok):
+    writers = [Writer(name=f"W{n}", split_percent=s) for n, s in enumerate(splits)]
+    assert (hits("splits.range", good_release(tmp_path), [good_track(writers=writers)]) == []) is ok
+
+
+def test_feat_of_strength_is_not_a_feature(tmp_path):
+    assert hits("title.feat_format", good_release(tmp_path), [good_track(title="Feat of Strength")]) == []
+    assert hits("title.feat_format", good_release(tmp_path), [good_track(title="Song (feat Juno Vale)")]) != []

@@ -1,5 +1,6 @@
 """Streamlit app: pick a sample or drop in release.csv, tracks.csv and the cover art.
 Run with: streamlit run app.py"""
+import hashlib
 import tempfile
 from pathlib import Path
 
@@ -31,7 +32,9 @@ if choice == UPLOAD:
     if not (release_file and tracks_file):
         st.info("Add release.csv and tracks.csv to start. Use the samples in sample_data/ as a template.")
         st.stop()
-    folder = Path(tempfile.mkdtemp(prefix="qc-"))
+    uploads = [f.getvalue() for f in (release_file, tracks_file, cover_file) if f]
+    folder = Path(tempfile.gettempdir()) / f"qc-{hashlib.sha256(b''.join(uploads)).hexdigest()[:16]}"
+    folder.mkdir(exist_ok=True)  # same upload, same folder: reruns do not pile up temp dirs
     (folder / "release.csv").write_bytes(release_file.getvalue())
     (folder / "tracks.csv").write_bytes(tracks_file.getvalue())
     cover_path = folder / f"cover{Path(cover_file.name).suffix.lower()}" if cover_file else None
@@ -46,8 +49,8 @@ try:
 except (ValueError, KeyError) as exc:  # bad CSV layout, bad writer format, unreadable number or date
     st.error(f"Could not read this release: {exc}")
     st.stop()
-if cover_path:
-    release.cover_art_path = str(cover_path)
+if choice == UPLOAD:  # never open a path named inside an uploaded CSV
+    release.cover_art_path = str(cover_path) if cover_path else ""
 
 use_ai = st.toggle("AI review pass (likely typos, odd capitalisation, credit mismatches)",
                    help="One call to Claude per release. Its findings are notes or warnings and never block a release.")
@@ -57,7 +60,7 @@ if use_ai:
     with st.spinner("Running the AI review..."):
         result = review(release, tracks)
     issues = sort_issues(issues + result.issues)
-    ai_message = f"{result.message} Cost of this AI pass: ${result.cost_usd:.4f}."
+    ai_message = result.message + (f" Cost of this AI pass: ${result.cost_usd:.5f}." if result.source == "live" else "")
 
 label, colour, _ = STATUS[verdict(issues)]
 st.markdown(f"<div style='background:{colour};color:#fff;padding:20px 24px;border-radius:8px;margin:8px 0 16px'>"

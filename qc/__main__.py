@@ -23,7 +23,11 @@ def main(argv=None) -> int:
     console = Console()
 
     start = time.perf_counter()
-    release, tracks = load_release(args.folder)
+    try:
+        release, tracks = load_release(args.folder)
+    except (ValueError, OSError) as exc:  # bad cell, bad layout or missing folder: one clear line, no traceback
+        console.print(f"Could not read the release in {args.folder}: {exc}", style="bold red", markup=False)
+        return 2
     issues = run_checks(release, tracks)
     elapsed = time.perf_counter() - start
 

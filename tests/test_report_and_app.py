@@ -77,4 +77,23 @@ def test_app_ai_toggle_runs_in_demo_mode():
     at.toggle[0].set_value(True).run()
     assert not at.exception
     assert "Ready with warnings" in banner(at)
-    assert any("Demo mode" in c.value and "$0.0000" in c.value for c in at.caption)
+    assert any("Demo mode" in c.value and "Cost" not in c.value for c in at.caption)  # cost shown for live runs only
+
+
+def test_autofix_leaves_feat_of_strength_alone():
+    assert fix_feat("Feat of Strength") == "Feat of Strength"
+
+
+def test_rich_markup_in_user_text_does_not_crash():
+    out = StringIO()
+    bad = Issue(rule_id="x", severity="error", location="track 1", field="title", message="[/x] [live]", suggestion="s")
+    print_report(Release(title="Live [/x] [bold]", primary_artist="A"), [bad], Console(file=out, width=120))
+    assert "[/x] [live]" in out.getvalue()
+
+
+def test_cli_reports_bad_input_without_traceback(tmp_path, capsys):
+    (tmp_path / "release.csv").write_text("title,primary_artist\nT,A\n")
+    (tmp_path / "tracks.csv").write_text("track_number,title,duration_seconds\n1,Song,3:34\n")
+    assert main([str(tmp_path)]) == 2
+    assert main([str(tmp_path / "missing")]) == 2
+    assert "Could not read the release" in capsys.readouterr().out

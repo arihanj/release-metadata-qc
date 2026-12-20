@@ -2,7 +2,7 @@
 (likely typos in names, odd capitalisation, credits that do not fit together).
 
 AI issues are notes or warnings, never errors, so they can never block a release.
-Each must quote text that is really in that part of the release; anything else is dropped.
+Each must quote text (3+ characters) that is really in the field it names; anything else is dropped.
 Demo mode (the default) replays saved responses from demo_cache/ and never calls the API.
 """
 import hashlib
@@ -131,11 +131,12 @@ def _strings(value) -> list[str]:
 
 def parse_issues(answer: str, payload: dict) -> tuple[list[Issue], int]:
     """Turn the model's JSON into Issues; drop any whose quote is not in that location's data."""
-    texts = {r["location"]: _strings(r) for r in [payload["release"], *payload["tracks"]]}
+    records = {r["location"]: r for r in [payload["release"], *payload["tracks"]]}
     issues, dropped = [], 0
     for item in json.loads(answer).get("issues", []):
-        quote = item.get("quote", "")
-        if not quote or not any(quote in s for s in texts.get(item.get("location"), [])):
+        quote, field_name = item.get("quote", ""), item.get("field", "")
+        values = _strings(records.get(item.get("location"), {}).get(field_name)) if field_name != "location" else []
+        if len(quote.strip()) < 3 or not any(quote in s for s in values):
             dropped += 1
             continue
         issues.append(Issue(

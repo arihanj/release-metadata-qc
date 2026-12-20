@@ -11,16 +11,16 @@ An independent artist, manager or small-label staffer who prepares `release.csv`
 ## The 10 phases
 
 - [x] 0. Machine setup (git, gh, Python)
-- [ ] 1. Scope and plan (this file)
-- [ ] 2. Repository setup (git, gitleaks pre-commit, README skeleton, issues)
-- [ ] 3. Environment and data model (`qc/models.py`, `qc/loader.py`, `qc/config.py`)
-- [ ] 4. Sample releases with planted errors (clean EP, messy album, single)
-- [ ] 5. Rule engine driven by `rules.yaml`
-- [ ] 6. Consistency checks across the release
-- [ ] 7. AI review pass (Haiku 5.5, demo-mode replay, quoted-text check)
-- [ ] 8. Report: terminal, HTML, Streamlit app
-- [ ] 9. Answer-key tests, coverage, GitHub Actions
-- [ ] 10. README, demo, publishing
+- [x] 1. Scope and plan (this file)
+- [x] 2. Repository setup (git, gitleaks pre-commit, README skeleton, issues)
+- [x] 3. Environment and data model (`qc/models.py`, `qc/loader.py`, `qc/config.py`)
+- [x] 4. Sample releases with planted errors (clean EP, messy album, single)
+- [x] 5. Rule engine driven by `rules.yaml`
+- [x] 6. Consistency checks across the release
+- [x] 7. AI review pass (Haiku 5.5, demo-mode replay, quoted-text check)
+- [x] 8. Report: terminal, HTML, Streamlit app
+- [x] 9. Answer-key tests, coverage, GitHub Actions
+- [ ] 10. README, demo, publishing (README done; demo GIF and going public wait for the user)
 
 ## Success criteria
 

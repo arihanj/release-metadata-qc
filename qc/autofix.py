@@ -5,7 +5,9 @@ import re
 
 import pandas as pd
 
-FEAT_AT_END = re.compile(r"\s*[(\[]?\s*\b(?:ft|feat|featuring)\b\.?\s+([^()\[\]]+?)\s*[)\]]?\s*$", re.I)
+from .consistency import FEAT_TOKEN
+
+FEAT_AT_END = re.compile(r"\s*" + FEAT_TOKEN + r"\s*([^()\[\]]+?)\s*[)\]]?\s*$", re.I)
 
 
 def fix_spacing(text: str) -> str:
