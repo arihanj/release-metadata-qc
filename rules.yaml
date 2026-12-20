@@ -1,0 +1,163 @@
+# Release QC rulebook.
+#
+# Rules differ between distributors: these defaults follow common requirements.
+# Check your distributor's own guidelines and edit this file to match.
+#
+# Each rule picks a built-in check kind ("check") and gives it parameters.
+# Adding a rule of an existing kind (a new required field, a new banned phrase,
+# a new code format) needs no code changes. Check kinds are listed in qc/rules.py.
+#
+#   id          unique name, shown in reports
+#   scope       release, track, or [release, track]
+#   severity    error (blocks release) | warning (fix soon) | note
+#   message     what is wrong; may use {field}, {value} and details from the check
+#   suggestion  how to fix it; same placeholders
+
+rules:
+  # --- Required fields ---------------------------------------------------
+  - id: release.required
+    scope: release
+    check: required
+    fields: [title, primary_artist, label, upc, release_date, genre, cover_art_path]
+    severity: error
+    message: "{field} is empty."
+    suggestion: "Fill in {field}."
+
+  - id: track.required
+    scope: track
+    check: required
+    fields: [track_number, title, primary_artists, isrc, duration_seconds]
+    severity: error
+    message: "{field} is empty."
+    suggestion: "Fill in {field}."
+
+  - id: writers.required
+    scope: track
+    check: required
+    fields: [writers]
+    severity: error
+    message: "Track has no writer."
+    suggestion: "Add every songwriter as Name:Role:Percent, e.g. \"Jane Doe:Composer:50\"."
+
+  # --- Codes ---------------------------------------------------------------
+  - id: isrc.format
+    scope: track
+    check: pattern
+    fields: [isrc]
+    remove: "-"
+    pattern: '^[A-Z]{2}[A-Z0-9]{3}[0-9]{2}[0-9]{5}$'
+    severity: error
+    message: "ISRC \"{value}\" is not valid: after removing hyphens it needs 12 characters (2-letter country, 3-character registrant, 2-digit year, 5-digit number)."
+    suggestion: "Copy the ISRC exactly as issued by your distributor or ISRC agency, e.g. QZ-XQ9-26-00101."
+
+  - id: upc.check_digit
+    scope: release
+    check: gtin
+    fields: [upc]
+    severity: error
+    message: "UPC \"{value}\" is not valid: {reason}."
+    suggestion: "Copy the UPC/EAN exactly as issued; a wrong last digit usually means a typo."
+
+  # --- Writer splits -----------------------------------------------------
+  - id: splits.total
+    scope: track
+    check: splits_total
+    total: 100
+    tolerance: 0.01
+    severity: error
+    message: "Writer splits add up to {total}%, not 100%."
+    suggestion: "Change the split percentages so they add up to exactly 100%."
+
+  # --- Title style ---------------------------------------------------------
+  - id: title.no_promo_words
+    scope: [release, track]
+    check: forbid
+    fields: [title]
+    pattern: '(?i)[\(\[]?\b(official\s+(audio|video|music\s+video|lyric\s+video)|lyric\s+video|visuali[sz]er)\b[\)\]]?'
+    severity: warning
+    message: "Title contains \"{match}\"; stores reject promotional words in titles."
+    suggestion: "Remove \"{match}\" from the title."
+
+  - id: title.no_all_caps
+    scope: [release, track]
+    check: forbid
+    fields: [title]
+    pattern: '^(?=(?:[^A-Za-z]*[A-Z]){4})[^a-z]*$'
+    severity: warning
+    message: "Title \"{value}\" is in ALL CAPS."
+    suggestion: "Use normal title case unless the artist officially styles it in capitals."
+
+  - id: title.feat_format
+    scope: [release, track]
+    check: forbid
+    fields: [title]
+    ignore: '\(feat\. [^()]+\)'
+    pattern: '(?i)\b(ft|feat|featuring)\b\.?'
+    severity: warning
+    message: "Featured artist written with \"{match}\"; stores expect \"(feat. Name)\" at the end of the title."
+    suggestion: "Rewrite as \"Title (feat. Name)\" (the app can fix this automatically)."
+
+  - id: title.whitespace
+    scope: [release, track]
+    check: forbid
+    fields: [title]
+    pattern: '^\s|\s$|\s{2,}'
+    severity: warning
+    message: "Title has double, leading or trailing spaces."
+    suggestion: "Remove the extra spaces (the app can fix this automatically)."
+
+  # --- Explicit flags ------------------------------------------------------
+  - id: explicit.rollup
+    scope: release
+    check: explicit_rollup
+    severity: error
+    message: "Release is not marked explicit, but track(s) {tracks} are."
+    suggestion: "Set explicit to yes on the release."
+
+  # --- Artwork ---------------------------------------------------------------
+  - id: artwork.readable
+    scope: release
+    check: artwork_readable
+    severity: error
+    message: "Cover art file \"{value}\" is missing or not an image."
+    suggestion: "Point cover_art_path at a JPG or PNG file."
+
+  - id: artwork.min_size
+    scope: release
+    check: artwork_min_size
+    min_px: 3000
+    severity: error
+    message: "Cover art is {width} x {height} px; the minimum is {min_px} x {min_px} px."
+    suggestion: "Export the artwork at {min_px} x {min_px} px or larger."
+
+  - id: artwork.square
+    scope: release
+    check: artwork_square
+    severity: error
+    message: "Cover art is not square ({width} x {height} px)."
+    suggestion: "Crop or re-export the artwork as a square."
+
+  - id: artwork.color_mode
+    scope: release
+    check: artwork_mode
+    modes: [RGB]
+    severity: error
+    message: "Cover art colour mode is {mode}; stores expect RGB."
+    suggestion: "Re-export the artwork as RGB (not CMYK, greyscale or with transparency)."
+
+  - id: artwork.file_type
+    scope: release
+    check: artwork_format
+    formats: [JPEG, PNG]
+    severity: error
+    message: "Cover art is a {format} file; stores expect JPG or PNG."
+    suggestion: "Re-export the artwork as JPG or PNG."
+
+  # --- Dates -----------------------------------------------------------------
+  - id: release_date.not_past
+    scope: release
+    check: date_not_past
+    fields: [release_date]
+    severity: warning
+    message: "Release date {value} is in the past."
+    suggestion: "Pick a future date; most distributors need 2 to 4 weeks to deliver to stores."
