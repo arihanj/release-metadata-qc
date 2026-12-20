@@ -13,7 +13,7 @@ Read this first in any new session and resume from the first unfinished phase.
 | 6. Consistency checks | Done | 2026-12-21 | qc/consistency.py (rapidfuzz 85%) + qc/check.py; all 15 planted errors caught (10 errors, 5 warnings, ~27 ms), clean EP zero; 64 tests pass. |
 | 7. AI review pass | Done (demo) | 2026-12-21 | qc/ai_review.py: one Haiku 5.5 call, structured outputs (JSON schema), effort low, no temperature (Haiku 5.5 rejects it), quote check, .cache/, demo replay; scripts/record_demo.py. demo_cache/ holds HAND-WRITTEN PLACEHOLDERS until the user runs record_demo.py with a key. 74 tests pass. |
 | 8. Report and app | Done | 2026-12-21 | qc/report.py (rich + HTML), qc/__main__.py CLI (exit 1 on errors), qc/autofix.py (spacing + feat. only), app.py Streamlit (banner, cover, tables, AI toggle with cost, HTML + corrected CSV downloads); checked visually in the browser; 81 tests. |
-| 9. Tests, CI, accuracy | Not started | | |
+| 9. Tests, CI, accuracy | Done (local) | 2026-12-21 | tests/test_answer_keys.py (15/15 found, 0 unplanted, clean EP zero issues, <2 s); pytest.ini coverage floor 80% (actual 97.6%); .github/workflows/tests.yml (DEMO_MODE, no key). CI run + badge wait for the GitHub push. 88 tests. |
 | 10. README, demo, publishing | Not started | | |
 
 ## Waiting on the user (do these at the end)

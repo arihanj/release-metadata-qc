@@ -10,7 +10,7 @@ check:
 	$(PY) -m qc $(RELEASE)
 
 test:
-	$(PY) -m pytest --cov=qc --cov-report=term-missing
+	$(PY) -m pytest --cov-report=term-missing
 
 app:
 	$(PY) -m streamlit run app.py
