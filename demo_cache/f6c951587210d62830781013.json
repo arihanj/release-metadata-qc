@@ -1,0 +1,8 @@
+{
+  "model": "claude-haiku-5-5",
+  "sample": "messy_album",
+  "recorded": "placeholder",
+  "note": "Hand-written placeholder, not a live model response. Run scripts/record_demo.py with an API key to replace it.",
+  "text": "{\"issues\": []}",
+  "usage": null
+}

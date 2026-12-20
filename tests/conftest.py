@@ -12,4 +12,5 @@ def _demo_mode(monkeypatch, tmp_path):
     """Tests never touch the network or the real .cache/."""
     monkeypatch.setenv("DEMO_MODE", "true")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+    monkeypatch.delenv("ANTHROPIC_MODEL", raising=False)
     monkeypatch.setattr("qc.ai_review.CACHE_DIR", tmp_path / "cache", raising=False)

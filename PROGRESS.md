@@ -11,7 +11,7 @@ Read this first in any new session and resume from the first unfinished phase.
 | 4. Sample releases | Done | 2026-12-21 | clean_ep (4 tracks), messy_album (12 tracks, 15 planted errors), single (2 AI-only issues); covers from scripts/make_covers.py; ANSWER_KEY.md each. |
 | 5. Rule engine | Done | 2026-12-21 | rules.yaml (19 rules, 12 check kinds) + qc/rules.py; messy album shows all 12 rule-catchable errors, clean EP and single show none; 50 rule tests. |
 | 6. Consistency checks | Done | 2026-12-21 | qc/consistency.py (rapidfuzz 85%) + qc/check.py; all 15 planted errors caught (10 errors, 5 warnings, ~27 ms), clean EP zero; 64 tests pass. |
-| 7. AI review pass | Not started | | |
+| 7. AI review pass | Done (demo) | 2026-12-21 | qc/ai_review.py: one Haiku 5.5 call, structured outputs (JSON schema), effort low, no temperature (Haiku 5.5 rejects it), quote check, .cache/, demo replay; scripts/record_demo.py. demo_cache/ holds HAND-WRITTEN PLACEHOLDERS until the user runs record_demo.py with a key. 74 tests pass. |
 | 8. Report and app | Not started | | |
 | 9. Tests, CI, accuracy | Not started | | |
 | 10. README, demo, publishing | Not started | | |
