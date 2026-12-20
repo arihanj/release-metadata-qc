@@ -10,7 +10,7 @@ Read this first in any new session and resume from the first unfinished phase.
 | 3. Environment and data model | Done | 2026-12-21 | qc/models.py, loader.py, config.py; .venv with all requirements; 4 tests pass. |
 | 4. Sample releases | Done | 2026-12-21 | clean_ep (4 tracks), messy_album (12 tracks, 15 planted errors), single (2 AI-only issues); covers from scripts/make_covers.py; ANSWER_KEY.md each. |
 | 5. Rule engine | Done | 2026-12-21 | rules.yaml (19 rules, 12 check kinds) + qc/rules.py; messy album shows all 12 rule-catchable errors, clean EP and single show none; 50 rule tests. |
-| 6. Consistency checks | Not started | | |
+| 6. Consistency checks | Done | 2026-12-21 | qc/consistency.py (rapidfuzz 85%) + qc/check.py; all 15 planted errors caught (10 errors, 5 warnings, ~27 ms), clean EP zero; 64 tests pass. |
 | 7. AI review pass | Not started | | |
 | 8. Report and app | Not started | | |
 | 9. Tests, CI, accuracy | Not started | | |
