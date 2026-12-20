@@ -1,0 +1,23 @@
+# Progress
+
+Read this first in any new session and resume from the first unfinished phase.
+
+| Phase | Status | Date | Notes |
+| --- | --- | --- | --- |
+| 0. Machine setup | Done | 2026-12-21 | git 2.54, Python 3.14, gh 2.108 installed. gh NOT logged in yet (user step, saved for the end). Repo-local git identity "Arihan Jain <arihan.v.jain@gmail.com>" (confirm with user). |
+| 1. Scope and plan | Done | 2026-12-21 | PLAN.md written. |
+| 2. Repository setup | In progress | 2026-12-21 | Local git repo + gitleaks pre-commit. GitHub repo, topics, issues, secret scanning wait for gh login. |
+| 3. Environment and data model | Not started | | |
+| 4. Sample releases | Not started | | |
+| 5. Rule engine | Not started | | |
+| 6. Consistency checks | Not started | | |
+| 7. AI review pass | Not started | | |
+| 8. Report and app | Not started | | |
+| 9. Tests, CI, accuracy | Not started | | |
+| 10. README, demo, publishing | Not started | | |
+
+## Waiting on the user (do these at the end)
+
+1. `gh auth login --web --git-protocol https`, then Claude creates the private repo, pushes, opens and closes the 10 phase issues.
+2. Enable Secret scanning and Push protection in the repo settings.
+3. Confirm the commit name/email.
