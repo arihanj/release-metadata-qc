@@ -1,0 +1,11 @@
+{
+  "model": "claude-haiku-5-5",
+  "text": "{\"issues\":[{\"kind\":\"capitalisation\",\"severity\":\"warning\",\"location\":\"release\",\"field\":\"title\",\"quote\":\"The lAst Ferry Home\",\"problem\":\"The word \\\"lAst\\\" has an odd capital inside it.\",\"suggestion\":\"Change the title to \\\"The Last Ferry Home\\\".\"},{\"kind\":\"capitalisation\",\"severity\":\"warning\",\"location\":\"track 1\",\"field\":\"title\",\"quote\":\"The lAst Ferry Home\",\"problem\":\"The word \\\"lAst\\\" has an odd capital inside it.\",\"suggestion\":\"Change the title to \\\"The Last Ferry Home\\\".\"},{\"kind\":\"typo\",\"severity\":\"note\",\"location\":\"track 1\",\"field\":\"producers\",\"quote\":\"Nadia Fonatine\",\"problem\":\"The surname may be misspelled; \\\"Fontaine\\\" is a common spelling.\",\"suggestion\":\"Confirm the producer's spelling and correct it if it should be \\\"Nadia Fontaine\\\".\"}]}",
+  "stop_reason": "end_turn",
+  "recorded": "live",
+  "usage": {
+    "input_tokens": 1175,
+    "output_tokens": 565
+  },
+  "sample": "single"
+}

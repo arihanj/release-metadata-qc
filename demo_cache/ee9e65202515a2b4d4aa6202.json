@@ -4,8 +4,8 @@
   "stop_reason": "end_turn",
   "recorded": "live",
   "usage": {
-    "input_tokens": 1702,
-    "output_tokens": 160
+    "input_tokens": 1727,
+    "output_tokens": 244
   },
   "sample": "clean_ep"
 }

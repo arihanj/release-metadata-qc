@@ -4,8 +4,8 @@
   "stop_reason": "end_turn",
   "recorded": "live",
   "usage": {
-    "input_tokens": 2864,
-    "output_tokens": 456
+    "input_tokens": 2889,
+    "output_tokens": 533
   },
   "sample": "messy_album"
 }

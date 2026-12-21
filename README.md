@@ -6,7 +6,7 @@ Catches metadata errors in music releases (codes, writer splits, titles, artwork
 
 ![The app on the messy sample album](docs/screenshot.jpg)
 
-![Demo](docs/demo.gif)
+<!-- ![Demo](docs/demo.gif) -->
 
 ## Why metadata errors matter
 
@@ -136,11 +136,11 @@ All sample names are invented. Each sample folder has an `ANSWER_KEY.md`, and `t
 
 | Sample | Live runs | Result |
 | --- | --- | --- |
-| `single` | 20 | odd capitalisation found in 20, producer typo found in 19 (one miss), nothing false |
+| `single` | 20 | both errors found in all 20 runs, nothing false |
 | `clean_ep` | 10 | nothing reported in any run |
-| `messy_album` | 10 | 9 runs repeated one problem the consistency checks already report (track 2's missing featured artist); nothing false. The saved demo response is a run that reported nothing |
+| `messy_album` | 10 | nothing reported in any run, as intended: its errors are the rules' job |
 
-This is a small test: two planted errors, of kinds the prompt describes. It shows the AI pass works on these samples, not how often it would catch a typo in any release. Answers vary a little between runs, so treat it as a second pair of eyes.
+This is a small test: two planted errors, of kinds the prompt describes. It shows the AI pass works on these samples, not how often it would catch a typo in any release. Answers can vary between runs: an earlier wording of the prompt missed the producer typo once in 20 runs. Treat it as a second pair of eyes.
 
 Without AI, the rules and consistency checks take 12 to 16 ms per sample release on a laptop, or 17 to 23 ms including reading the files (medians of 100 runs), far under the 2-second target. The test suite has 99 tests with 97.7% coverage of `qc/`.
 

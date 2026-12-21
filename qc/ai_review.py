@@ -23,7 +23,7 @@ PRICING_PATH = ROOT / "pricing.yaml"
 
 SYSTEM_PROMPT = """You check music release metadata before it goes to a distributor.
 
-Rule-based checks already cover: ISRC and UPC codes, writer splits, required fields, artwork, explicit flags, words like "Official Audio" in titles, ALL CAPS titles, "(feat. Name)" formatting, and the same name spelled two different ways inside the release. Do not report any of those.
+Rule-based checks already cover: ISRC and UPC codes, writer splits, required fields, artwork, explicit flags, words like "Official Audio" in titles, ALL CAPS titles, "(feat. Name)" formatting, an artist featured in a title but missing from the credits, gaps in track numbers, and the same name spelled two different ways inside the release. Do not report any of those.
 
 Report only what those rules cannot see:
 - typo: a person's or artist's name that is probably misspelled, such as swapped or doubled letters in a common first name or surname.
