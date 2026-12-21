@@ -142,7 +142,7 @@ All sample names are invented. Each sample folder has an `ANSWER_KEY.md`, and `t
 
 This is a small test: two planted errors, of kinds the prompt describes. It shows the AI pass works on these samples, not how often it would catch a typo in any release. Answers can vary between runs: an earlier wording of the prompt missed the producer typo once in 20 runs. Treat it as a second pair of eyes.
 
-Without AI, the rules and consistency checks take 12 to 16 ms per sample release on a laptop, or 17 to 23 ms including reading the files (medians of 100 runs), far under the 2-second target. The test suite has 99 tests with 97.7% coverage of `qc/`.
+Without AI, a full check takes about 14 to 23 ms per sample release on a laptop, including reading the files (medians of 100 runs, measured in two sessions), far under the 2-second target. The test suite has 99 tests with 97.7% coverage of `qc/`.
 
 Safe automatic fixes are limited to spacing and "(feat. Name)" formatting; the app offers a corrected CSV for those. Everything else (codes, splits, credits) stays a suggestion, because a wrong automatic fix there is worse than none.
 
