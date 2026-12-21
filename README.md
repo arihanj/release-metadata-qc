@@ -2,7 +2,7 @@
 
 Catches metadata errors in music releases (codes, writer splits, titles, artwork) before you send them to a distributor.
 
-<!-- CI badge goes here after the first push -->
+[![tests](https://github.com/arihanj/release-metadata-qc/actions/workflows/tests.yml/badge.svg)](https://github.com/arihanj/release-metadata-qc/actions/workflows/tests.yml)
 
 ![The app on the messy sample album](docs/screenshot.jpg)
 
@@ -33,7 +33,7 @@ report: errors (block release) / warnings (fix soon) / notes, each with field, p
 ## Quick start (no API key needed)
 
 ```bash
-git clone https://github.com/OWNER/release-metadata-qc.git && cd release-metadata-qc
+git clone https://github.com/arihanj/release-metadata-qc.git && cd release-metadata-qc
 pip install -r requirements.txt            # Python 3.11+; a virtual environment is a good idea
 python -m qc sample_data/messy_album       # terminal report
 streamlit run app.py                       # the app, at http://localhost:8501
@@ -49,7 +49,7 @@ Copy `.env.example` to `.env`, put your key after `ANTHROPIC_API_KEY=` and set `
 
 The call uses structured outputs (a fixed JSON schema) and low effort. It does not send `temperature`, because Claude Haiku 5.5 rejects non-default sampling settings; the schema and the cache keep results repeatable instead.
 
-`python scripts/record_demo.py` records fresh demo responses for the sample releases. The files in `demo_cache/` are currently hand-written placeholders in the shape of a real response; the app says so when it replays them.
+`python scripts/record_demo.py` records fresh demo responses for the sample releases. The files in `demo_cache/` are unedited Claude Haiku 5.5 responses recorded this way on 2026-12-21.
 
 ## Example output
 
@@ -57,17 +57,28 @@ The call uses structured outputs (a fixed JSON schema) and low effort. It does n
 Northbound Static by Marlowe Vance
 10 errors, 5 warnings, 0 notes: not ready to release
 Errors (10)
-| Where    | Field            | Problem                              | Suggested fix                        |
-|----------+------------------+--------------------------------------+--------------------------------------|
-| Release  | cover_art_path   | Cover art is 1000 x 960 px; the      | Export the artwork at 3000 x 3000 px |
-|          |                  | minimum is 3000 x 3000 px.           | or larger.                           |
-| Release  | upc              | UPC "196734028815" is not valid: the | Copy the UPC/EAN exactly as issued;  |
-|          |                  | check digit should be 3, not 5.      | a wrong last digit usually means a   |
-|          |                  |                                      | typo.                                |
-| Track 4  | writers          | Writer splits add up to 90%, not     | Change the split percentages so they |
-|          |                  | 100%.                                | add up to exactly 100%.              |
+┌──────────┬──────────────────┬───────────────────────┬───────────────────────┐
+│ Where    │ Field            │ Problem               │ Suggested fix         │
+├──────────┼──────────────────┼───────────────────────┼───────────────────────┤
+│ Release  │ cover_art_path   │ Cover art is 1000 x   │ Export the artwork at │
+│          │                  │ 960 px; the minimum   │ 3000 x 3000 px or     │
+│          │                  │ is 3000 x 3000 px.    │ larger.               │
+│ Release  │ cover_art_path   │ Cover art is not      │ Crop or re-export the │
+│          │                  │ square (1000 x 960    │ artwork as a square.  │
+│          │                  │ px).                  │                       │
+│ Release  │ explicit         │ Release is not marked │ Set explicit to yes   │
+│          │                  │ explicit, but         │ on the release.       │
+│          │                  │ track(s) 12 are.      │                       │
+│ Release  │ upc              │ UPC "196734028815" is │ Copy the UPC/EAN      │
+│          │                  │ not valid: the check  │ exactly as issued; a  │
+│          │                  │ digit should be 3,    │ wrong last digit      │
+│          │                  │ not 5.                │ usually means a typo. │
+│ Track 2  │ featured_artists │ Title features "Mira  │ Add "Mira Solen" to   │
+│          │                  │ Solen", but "Mira     │ featured_artists (or  │
+│          │                  │ Solen" is not in      │ take the feature out  │
+│          │                  │ featured_artists.     │ of the title).        │
 ...
-Checked 12 tracks in 0.03 s (rules and consistency checks, no AI).
+Checked 12 tracks in 0.04 s (rules and consistency checks, no AI).
 ```
 
 The command exits with code 1 when the release has errors, so it can gate a script or a CI job. Add `--html report.html` for a shareable report.
@@ -119,9 +130,19 @@ All sample names are invented. Each sample folder has an `ANSWER_KEY.md`, and `t
 | --- | --- | --- | --- | --- |
 | `messy_album` | 12 | 15 errors (codes, splits, titles, credits, explicit flag, date, artwork) | 15 of 15 (10 errors, 5 warnings) | 0 |
 | `clean_ep` | 4 | none | 0 errors, 0 warnings, 0 notes | 0 |
-| `single` | 1 | 2 subtle issues (producer name typo, odd title capitalisation) | 0, as intended | AI pass: not yet measured live; the placeholder demo replay shows both |
+| `single` | 1 | 2 subtle issues (producer name typo, odd title capitalisation) | 0, as intended | AI pass finds both (see below) |
 
-A full check without AI takes about 14 ms per sample release on a laptop (median of 5 runs), far under the 2-second target. The test suite has 99 tests with 97.7% coverage of `qc/`.
+**AI pass, measured live** (Claude Haiku 5.5, 2026-12-21, same prompt every time, no cache):
+
+| Sample | Live runs | Result |
+| --- | --- | --- |
+| `single` | 20 | odd capitalisation found in 20, producer typo found in 19 (one miss), nothing false |
+| `clean_ep` | 10 | nothing reported in any run |
+| `messy_album` | 10 | 9 runs repeated one problem the consistency checks already report (track 2's missing featured artist); nothing false. The saved demo response is a run that reported nothing |
+
+This is a small test: two planted errors, of kinds the prompt describes. It shows the AI pass works on these samples, not how often it would catch a typo in any release. Answers vary a little between runs, so treat it as a second pair of eyes.
+
+Without AI, the rules and consistency checks take 12 to 16 ms per sample release on a laptop, or 17 to 23 ms including reading the files (medians of 100 runs), far under the 2-second target. The test suite has 99 tests with 97.7% coverage of `qc/`.
 
 Safe automatic fixes are limited to spacing and "(feat. Name)" formatting; the app offers a corrected CSV for those. Everything else (codes, splits, credits) stays a suggestion, because a wrong automatic fix there is worse than none.
 

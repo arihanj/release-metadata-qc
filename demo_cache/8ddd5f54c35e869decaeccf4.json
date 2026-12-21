@@ -1,8 +1,11 @@
 {
   "model": "claude-haiku-5-5",
-  "sample": "single",
-  "recorded": "placeholder",
-  "note": "Hand-written placeholder, not a live model response. Run scripts/record_demo.py with an API key to replace it.",
-  "text": "{\"issues\": [{\"kind\": \"typo\", \"severity\": \"note\", \"location\": \"track 1\", \"field\": \"producers\", \"quote\": \"Nadia Fonatine\", \"problem\": \"Producer surname looks misspelled; \\\"Fontaine\\\" is the common spelling.\", \"suggestion\": \"Change to \\\"Nadia Fontaine\\\" if that is how the producer spells it.\"}, {\"kind\": \"capitalisation\", \"severity\": \"warning\", \"location\": \"track 1\", \"field\": \"title\", \"quote\": \"The lAst Ferry Home\", \"problem\": \"Odd capital letter inside the word \\\"lAst\\\".\", \"suggestion\": \"Change to \\\"The Last Ferry Home\\\".\"}, {\"kind\": \"capitalisation\", \"severity\": \"warning\", \"location\": \"release\", \"field\": \"title\", \"quote\": \"The lAst Ferry Home\", \"problem\": \"Odd capital letter inside the word \\\"lAst\\\".\", \"suggestion\": \"Change to \\\"The Last Ferry Home\\\".\"}]}",
-  "usage": null
+  "text": "{\"issues\":[{\"kind\":\"capitalisation\",\"severity\":\"warning\",\"location\":\"release\",\"field\":\"title\",\"quote\":\"The lAst Ferry Home\",\"problem\":\"The word \\\"lAst\\\" has an odd capital A inside it.\",\"suggestion\":\"Change the title to \\\"The Last Ferry Home\\\".\"},{\"kind\":\"capitalisation\",\"severity\":\"warning\",\"location\":\"track 1\",\"field\":\"title\",\"quote\":\"The lAst Ferry Home\",\"problem\":\"The word \\\"lAst\\\" has an odd capital A inside it.\",\"suggestion\":\"Change the title to \\\"The Last Ferry Home\\\".\"},{\"kind\":\"typo\",\"severity\":\"note\",\"location\":\"track 1\",\"field\":\"producers\",\"quote\":\"Nadia Fonatine\",\"problem\":\"The surname \\\"Fonatine\\\" may be a misspelling of \\\"Fontaine\\\".\",\"suggestion\":\"Confirm the producer's spelling and change it to \\\"Nadia Fontaine\\\" if that is correct.\"}]}",
+  "stop_reason": "end_turn",
+  "recorded": "live",
+  "usage": {
+    "input_tokens": 1150,
+    "output_tokens": 560
+  },
+  "sample": "single"
 }

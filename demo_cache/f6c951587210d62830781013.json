@@ -1,8 +1,11 @@
 {
   "model": "claude-haiku-5-5",
-  "sample": "messy_album",
-  "recorded": "placeholder",
-  "note": "Hand-written placeholder, not a live model response. Run scripts/record_demo.py with an API key to replace it.",
-  "text": "{\"issues\": []}",
-  "usage": null
+  "text": "{\"issues\":[]}",
+  "stop_reason": "end_turn",
+  "recorded": "live",
+  "usage": {
+    "input_tokens": 2864,
+    "output_tokens": 456
+  },
+  "sample": "messy_album"
 }

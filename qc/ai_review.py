@@ -166,8 +166,6 @@ def review(release: Release, tracks: list[Track], client=None) -> AIReview:
                                     "Set DEMO_MODE=false and add ANTHROPIC_API_KEY to .env to run the AI pass live.")
         entry, source = _read(path), "demo"
         message = "Demo mode: replayed a saved AI response (no API call, no cost)."
-        if entry.get("recorded") != "live":
-            message += " This saved response is a hand-written placeholder; run scripts/record_demo.py to record a live one."
     else:
         path = CACHE_DIR / f"{key}.json"
         if path.exists():
